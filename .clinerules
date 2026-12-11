@@ -1,0 +1,12 @@
+# Project Rules for Cline — Basecamp Gunung Buthak via Kucur
+
+- Tech stack: React 19, TypeScript, Vite 8, Tailwind CSS v4 (`@tailwindcss/vite`), `lucide-react`, `qrcode`, `@supabase/supabase-js`.
+- Language: Keep all user-facing UI text in natural, polite Indonesian.
+- Architecture:
+  - Public portal components live in `src/components/` (`Navbar`, `HeroSection`, `WeatherWidget`, `TrailExplorer`, `FacilitiesLogistics`, `RegistrationPortal`, `SafetyConservation`, `FooterSection`, `SimaksiPassBarcodes`).
+  - Admin portal lives in `src/components/AdminPortal.tsx` and routes via `/admin` (`App.tsx`).
+  - Domain seed data (including 101-point GPX curve and 9 GPX waypoints) lives in `src/data/buthakData.ts` and `src/data/storage.ts`.
+  - Clean GPX track for download is at `public/gpx/gunung-buthak-via-kucur.gpx`.
+  - Supabase integration (`src/lib/supabase.ts`, `src/lib/supabaseService.ts`, `supabase/schema.sql`) must preserve automatic `localStorage` fallback when `.env.local` is absent.
+  - Live weather integration (`src/lib/weatherService.ts`) uses Open-Meteo API without requiring an API key.
+- Verification: After code changes, always run `npm run build` and `npm run lint` (`oxlint`) and ensure 0 errors and 0 warnings.
