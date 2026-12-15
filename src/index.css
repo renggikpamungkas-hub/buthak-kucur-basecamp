@@ -191,6 +191,11 @@ body {
 .dashboard-bottom-nav a:hover, .dashboard-bottom-nav button:hover, .dashboard-bottom-nav .is-active { color: #425433; transform: translateY(-2px); }
 .dashboard-bottom-nav svg { width: 19px; height: 19px; }
 
+/* Fill the dashboard canvas with the scenic centerpiece and keep cards balanced. */
+.trail-dashboard-frame { max-width: 1480px; }
+.trail-dashboard-stage { min-height: min(900px, calc(100vh - 24px)); }
+.trail-dashboard-art img { width: min(820px, 68vw); max-width: none; transform: translate(-12px, 10px); }
+
 @media (min-width: 801px) {
   .dashboard-grid { display: block; min-height: 760px; }
   .dashboard-main-column, .dashboard-aside-column { display: contents; }
@@ -203,7 +208,18 @@ body {
   .dashboard-footnote { position: relative; z-index: 10; margin-top: -22px; }
 }
 
+@media (min-width: 1200px) {
+  .trail-dashboard-stage { min-height: 0; height: calc(100svh - 18px); }
+  .trail-dashboard-root { height: 100svh; min-height: 0; overflow: hidden; padding-bottom: 0; }
+  .trail-dashboard-frame { padding-top: 9px; }
+  .trail-dashboard-grid { padding-bottom: 8px; }
+  .trail-dashboard-art { bottom: 0; }
+  .trail-dashboard-art img { width: min(760px, 62vw); transform: translate(-12px, -22px); }
+}
+
 @media (max-width: 800px) {
+  .trail-dashboard-stage { min-height: 0; }
+  .trail-dashboard-art img { width: 100vw; transform: translate(0, 18px); }
   .dashboard-content { padding-bottom: 30px; }
   .dashboard-grid { gap: 16px; }
   .mountain-visual { border-radius: 34% 34% 19% 19% / 16% 16% 8% 8%; }
